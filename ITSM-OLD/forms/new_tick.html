@@ -1,0 +1,105 @@
+<div class="container-fluid">
+	<form method="post" action="ticket_post.php">
+      <div class="page-header">
+        <h3 class="text-left">
+          Создание новой заявки
+          <br>
+        </h3>
+      </div>
+      <div class="form-group">
+        <label>
+          Заголовок:
+        </label>
+        <input class="form-control" type="text" name="header_t" required>
+      </div>
+      <div class="form-group">
+        <label>
+          Описание:
+        </label>
+        <textarea class="form-control" name="body_t" required></textarea>
+      </div>
+      <div class="row">
+        <div style="display: block;" class="col-md1 col-md-4">
+          <div class="form-group">
+            <label>
+              Статус:
+            </label>
+            <select class="form-control" name="status_t" required>
+			<?php tag_select('status');?>
+            </select>
+          </div>
+        </div>
+        <div style="display: block;" class="col-md3 col-md6 col-md7 col-md8 col-md9 col-md1 col-md4 col-md-4">
+          <div class="form-group">
+            <label>
+              Категория:
+            </label>
+            <select class="form-control" name="cat_t" required>
+              <?php tag_select('category');?>
+            </select>
+          </div>
+        </div>
+        <div style="display: block;" class="col-md4 col-md3 col-md-4">
+          <div class="form-group">
+            <label>
+              Приоритет:
+            </label>
+            <select class="form-control" name="priority_t">
+             <?php tag_select('priority');?>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>
+              Назначить на:
+            </label>
+             <?php tag_user('1');?>
+        </div></div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>
+              Группа исполнителей:
+            </label>
+            <select class="form-control" name="g_referer_t">
+              <?php tag_select('grup');?>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group has-feedback">
+            <label>
+              Дата/Время начала:
+            </label>
+			<br><input class="form-control" type="text" id="datetimepicker4" name="starttime_t" required>
+			<span class="glyphicon glyphicon-calendar form-control-feedback"></span>
+		  </div>
+		</div>
+      </div>
+	<button class="btn btn-primary btn-success" type="submit"><span class="glyphicon glyphicon-ok"></span> Создать</button>  
+	<input type="hidden" name="ticket" value="new">
+	<input type="hidden" name="user_id" value="<?php echo $_SESSION['id'];?>">
+ 	</form>
+ 	</div>
+<script>
+$.datetimepicker.setLocale('ru');
+$('#datetimepicker4').datetimepicker({
+	format:'Y-m-d H:i:00',
+	step:15,
+	allowTimes:[
+  '09:00','09:30', 
+  '10:00','10:30',
+  '11:00','11:30',
+  '12:00','12:30',
+  '13:00','13:30',
+  '14:00','14:30',
+  '15:00','15:30',
+  '16:00','16:30',
+  '17:00','17:30',
+  '18:00','18:30',
+  '19:00','19:30',
+  '20:00'
+]});
+</script>

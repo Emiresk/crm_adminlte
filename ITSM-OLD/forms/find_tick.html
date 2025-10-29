@@ -1,0 +1,62 @@
+    <div class="row">
+			<form method="POST" action="dump.php">
+			<table class='table table-condensed' id="tab_logic">
+				<tbody>
+					<tr id='addr0'>
+						<td>
+							<select class="form-control" name='krt0'>
+								<option value="" disabled selected>Выбирите критерий</option>
+								<option value="title">Заголовок</option>
+								<option value="descr">Описание</option>                    
+								<option value="user_id">Автор</option>
+								<option value="performer">Исполнитель</option>
+							</select>
+						</td>
+						<td>
+							<select class="form-control" name='usl0'>
+								<option value="" disabled selected>Условие</option>
+								<option value="=">Равно</option>
+								<option value="!=">Не равно</option>
+								<option value="%">Содержит</option>                    
+								<option value="NOTLIKE">Не содержит</option>
+							</select>
+						</td>
+						<td>
+						<input type="text" name='txt0' placeholder='Описание' class="form-control" required/>
+						</td>
+                        <td>
+                        <select class="form-control" name='tag0'>
+							<option value="AND">И</option>
+							<option value="OR">ИЛИ</option>
+							<option value="NOT">НЕ</option>                    
+						</select>
+                        </td>
+					</tr>
+                    <tr id='addr1'></tr>
+				</tbody>
+			</table>
+			
+			<button id="add_row" type="button" class="btn btn-success"><b>+</b></button>
+			<button id="delete_row" type="button" class="btn btn-danger"><b>-</b></button>
+			<input class='btn btn-link' type='submit' value='Поиск'>
+		</form>
+	</div>
+<script type="text/javascript">
+     $(document).ready(function(){
+      var i=1;
+     $("#add_row").click(function(){
+      $('#addr'+i).html("<td><select class='form-control' name='krt"+i+"'><option value='' disabled selected>Выбирите критерий</option><option value='title'>Заголовок</option><option value='descr'>Описание</option><option value='user_id'>Автор</option><option value='performer'>Исполнитель</option></select> </td><td><select class='form-control' name='uls"+i+"'><option value='' disabled selected>Условие</option><option value='='>Равно</option><option value='!='>Не равно</option><option value='%'>Содержит</option><option value='NOT LIKE'>Не содержит</option></select></td><td><input  name='txt"+i+"' type='text' placeholder='Описание'  class='form-control input-md'></td><td><select class='form-control' name='tag"+i+"'><option value='AND'>И</option><option value='OR'>ИЛИ</option><option value='NOT'>НЕ</option></select></td>");
+
+      $('#tab_logic').append('<tr id="addr'+(i+1)+'"></tr>');
+      i++; 
+  });
+     $("#delete_row").click(function(){
+    	 if(i>1){
+		 $("#addr"+(i-1)).html('');
+		 i--;
+		 }
+	 });
+
+});
+</script>
+

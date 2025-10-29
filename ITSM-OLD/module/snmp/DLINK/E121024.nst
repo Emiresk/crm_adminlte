@@ -1,0 +1,20 @@
+; SNMP Instructions to DLink DES-1210-24
+
+DEVICE	=	DLink DES-1210-24
+SNMPNAME	=	iso.3.6.1.2.1.1.5.0
+FDB		=	TRUE
+COUNTER = 	FALSE
+1PORT	=	1
+MPORT	=	24
+
+STATE  	=	1.3.6.1.2.1.2.2.1.8.
+PORTSP	=	1.3.6.1.2.1.2.2.1.5.
+PORTTX 	= 	1.3.6.1.2.1.2.2.1.16.
+PORTRX 	=	1.3.6.1.2.1.2.2.1.10.
+ERRTX 	= 	1.3.6.1.2.1.2.2.1.14.
+ERRRX 	=	1.3.6.1.2.1.2.2.1.20.
+UPTIME	=	1.3.6.1.2.1.1.3.0
+SPRES	=	1000000
+
+VLAN 	= 	1.3.6.1.2.1.17.7.1.4.3.1.1
+FDBALL 	= 	iso.3.6.1.2.1.17.7.1.2.2.1.2

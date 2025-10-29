@@ -1,0 +1,125 @@
+<?php
+$id = $_GET['id'];
+$exists = (bool)mysql_num_rows(mysql_query("SELECT * FROM `ticket` WHERE `id` = $id LIMIT 1"));
+if ($exists == true) {
+	$sql = mysql_query ("SELECT * FROM `ticket` WHERE `id` = $id");
+	$row = mysql_fetch_assoc($sql);
+?>
+
+<div class="container-fluid">
+	<form method="POST" action="ticket_post.php">
+		<div class="page-header">
+			<h2 class="text-left">Просмотр заявки № <?php echo $row['id']; ?></h2>
+		</div>
+		<div class="form-group">
+			<div class="row">
+				<div class="col-md-4">
+					Автор:<b><?php echo user_cap($row['user_id']);?></b>
+				</div>
+				<div class="col-md-4">
+					Создано: <b><?php echo nor_date($row['cr_dtime']);?></b>
+				</div>
+				<div class="col-md-4">
+					Изменено: <b><?php echo nor_date($row['ch_dtime']);?></b>
+				</div>
+			</div>
+			<hr>
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label>Статус:</label>
+						<?php select($row['status'],'status');?>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label>Категория:</label>
+						<?php select($row['category'],'category');?>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label>Приоритет:</label>
+						<?php select($row['priority'],'priority');?>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label>Назначить на:</label>
+						<?php select($row['performer'],'users');?>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label>Группа исполнителей:</label>
+						<?php select($row['grup_per'],'grup');?>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label>Дата/Время начала:</label>
+						<input class="form-control" type="text" id="datetimepicker" name="st_dtime" value="<?php Echo($row['st_dtime']);?>">
+					</div>
+				</div>
+			</div>
+	<label>Заголовок:</label>
+		<div class="well"><?php echo $row['title']; ?>
+		</div>
+		<div class="form-group">
+			<label>Описание:</label>
+				<div class="well"><?php echo $row['descr']; ?>
+				</div>
+        </div>
+		</div>
+		
+<?php
+	echo "<div><label>Добавить комментарий</label>
+			<div><textarea rows=2 cols=60 id=textarea name='comm'></textarea></div>
+			</div><br>
+			<button type='submit' name='btn' class='btn btn-primary' value='add_com'>Добавить</button>
+			<button type='submit' name='btn' class='btn btn-success' value='save_ch'>Сохранить</button>
+			<button type='submit' name='btn' class='btn btn-danger'  value='clos_ti'>Закрыть</button>
+			<input type='hidden' name='id' value='".$row['id']."'>
+			<input type='hidden' name='user' value='".$_SESSION['id']."'></form>";
+	
+	$sql = mysql_query ("SELECT * FROM `ticket_comm` WHERE `ticket_id` = ".$row['id']." ORDER BY `id` DESC");
+	echo "";
+	echo "<h3>Комментарии</h3><hr><div class='qa-message-list' id='wallmessages'>";
+	while ($row = mysql_fetch_assoc($sql)) {
+	echo "  			<div class='message-item' id='m16'><div class='message-inner'>
+						<div class='message-head clearfix'><div class='avatar pull-left'>
+						<a href='./profile.php?user_id=".$row['user_id']."'><img src='".$_SESSION["pfoto"]."' class='img-circle img_ava'></a></div>
+						<div class='user-detail'><h5 class='handle'>".user_cap($row['user_id'])."</h5>
+						<div class='post-meta'><div class='asker-meta'>
+						<span class='qa-message-what'></span>
+						<span class='qa-message-when'>
+						<span class='qa-message-when-data'>".nor_date($row['datetime'])."</span></span>
+						<span class='qa-message-who'>
+						<span class='qa-message-who-pad'>от </span>
+						<span class='qa-message-who-data'><a href='./profile.php?user_id=".$row['user_id']."'>".user_cap($row['user_id'])."</a></span>
+						</span></div></div></div></div>
+						<div class='qa-message-content'>
+								".$row['text']."
+							</div>
+					</div></div>";
+	
+	
+
+	}
+    echo "</div>";
+}
+?>	
+</div>
+<script type="text/javascript">
+	$('#datetimepicker').datetimepicker({
+		dayOfWeekStart : 1,
+		lang:'ru',
+		format: 'Y-m-d H:i',
+		step: '30',
+		minTime: '09:00',
+		maxTime: '20:00' 
+});
+</script>
+

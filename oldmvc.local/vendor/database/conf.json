@@ -1,0 +1,18 @@
+{
+    "prim" :{
+		"host"	:	"127.0.0.1",
+        "user"	:	"root",
+        "pass"	:	"saqw21",
+        "base"	:	"new_db",
+        "char"	:	"utf8",
+        "pref"	:	""
+	}, 
+	"sec" :{
+		"host"	:	"",
+        "user"	:	"",
+        "pass"	:	"",
+        "base"	:	"",
+        "char"	:	"",
+        "pref"	:	""
+	} 
+}
